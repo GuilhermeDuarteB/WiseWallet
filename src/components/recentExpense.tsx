@@ -1,7 +1,8 @@
 import { View, Text, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-
+import type { Expense } from "../types/expense";
 import {categories} from "../constants/categories";
+import { globalStyles } from "../styles/globalStyles";
 
 const expense = [{
     id: 1,
@@ -23,12 +24,21 @@ const expense = [{
     amount: 40.00,
     date: "2026-06-15",
 }]
+type RecentExpenseProps = {
+  expenses: Expense[]
+}
 
-
-export function RecentExpense() {
+export function RecentExpense({expenses} : RecentExpenseProps) {
+   if (expenses.length === 0){
+      return(
+        <View>
+          <Text style={globalStyles.content}>Não existem despesas registadas</Text>
+        </View>
+      )
+    }
   return (
     <View>
-      {expense.map((item) => {
+      {expenses.map((item) => {
         const category = categories.find(
           (category) => category.id === item.categoryId,
         );
@@ -38,7 +48,7 @@ export function RecentExpense() {
         const valorFormato = new Intl.NumberFormat("pt-PT", {
           style: "currency",
           currency: "EUR",
-        }).format(item.amount);
+        }).format(Number(item.amount));
 
         return (
           <View key={item.id} style={styles.expenseRow}>
