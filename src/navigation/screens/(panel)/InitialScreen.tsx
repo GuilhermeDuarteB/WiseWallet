@@ -6,9 +6,13 @@ import { ExpenseCategoryChart } from "../../../components/ExpenseCategoryChart";
 import { TextButton } from "../../../components/TextButton";
 import { useAuth } from "../../../contexts/AuthContext";
 import { globalStyles } from "../../../styles/globalStyles";
+import { useExpenses } from "../../../contexts/ExpenseContext";
 
 export function InitialScreen() {
   const { user } = useAuth();
+  const {expenses} = useExpenses();
+  console.log("despeses recebidas", expenses)
+  console.log("quantidade despesas", expenses.length)
 
   const diasDaSemana = [
     "Domingo",
@@ -40,7 +44,11 @@ export function InitialScreen() {
   const diaDoMes = hoje.getDate();
   const nomeMes = mesesAno[hoje.getMonth()];
   const ano = hoje.getFullYear();
+  const anoAtual = hoje.getFullYear()
+  const mesAtual = String(hoje.getMonth()+1).padStart(2, "0") //o padstart é para o mes ter sempre 2 digitos ajuda a fazer o filtro dps
+  const mesAtualString = `${anoAtual}-${mesAtual}`;
 
+  const despesaMesAtual = expenses.filter((expense) => expense.date.startsWith(mesAtualString))
   // dados user auth
   const nome =
     user?.user_metadata?.name ?? user?.user_metadata?.full_name ?? "Utilizador";
