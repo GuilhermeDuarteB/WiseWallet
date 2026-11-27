@@ -12,9 +12,6 @@ export const globalStyles = StyleSheet.create({
     color: "#fff",
     marginBottom: 10,
   },
-  blueTitle:{
-
-  },
   slogan: {
     fontSize: 20,
     color: "white",
@@ -100,4 +97,9 @@ export const globalStyles = StyleSheet.create({
     overflow: "hidden",
     fontWeight: "500",
   },
+  rowOptions:{
+        display: "flex",
+        justifyContent: "space-between",
+        flexDirection: "row",
+    }
 });

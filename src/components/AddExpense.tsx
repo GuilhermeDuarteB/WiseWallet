@@ -19,7 +19,7 @@ type AddExpenseProps = {
   onExpenseSaved: () => void;
 };
 export function AddExpense({ onExpenseSaved }: AddExpenseProps) {
-  // Estados do formulário
+  // forms
   const [valor, setValor] = useState("");
   const [categoriaSelecionada, setCategoriaSelecionada] = useState("");
   const [mostrarTodasCategorias, setMostrarTodasCategorias] = useState(false);
@@ -166,10 +166,9 @@ async function handleGuardar(){
         </TouchableOpacity>
       </View>
 
-      {/* Descrição */}
+      {/* descricao */}
       <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Descrição
-           <Text style={styles.optionalText}> (opcional)</Text>
+        <Text style={styles.sectionTitle}>Nome
         </Text>
 
         <View style={styles.inputContainer}>
@@ -185,7 +184,7 @@ async function handleGuardar(){
         </View>
       </View>
 
-      {/* Data */}
+      {/* data */}
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>Data</Text>
 
@@ -206,7 +205,7 @@ async function handleGuardar(){
           />
         </TouchableOpacity>
 
-        {/* O calendário só aparece quando é aberto. */}
+        {/* calendario */}
         {calendarioAberto && (
           <View style={styles.calendarContainer}>
             <Calendar
@@ -258,7 +257,7 @@ async function handleGuardar(){
         />
       </View>
 
-      {/* Botão de guardar */}
+      {/* guardar */}
       <TouchableOpacity onPress={handleGuardar} style = {styles.saveButton}>
         <Ionicons name="checkmark-circle-outline" size={22} color="#FFFFFF" />
         <Text style={styles.saveButtonText}>Guardar despesa</Text>
@@ -268,7 +267,6 @@ async function handleGuardar(){
 }
 
 const styles = StyleSheet.create({
-  // Estrutura geral
   container: {
     paddingBottom: 20,
     gap: 22,
@@ -284,7 +282,7 @@ const styles = StyleSheet.create({
     color: "#1F2C47",
   },
 
-  // Valor
+  // valor
   valorCard: {
     backgroundColor: "#F0F5FF",
     borderRadius: 22,
@@ -331,7 +329,7 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
 
-  // Categorias
+  // cats
   categoriasContainer: {
     flexDirection: "row",
     flexWrap: "wrap",
@@ -384,7 +382,7 @@ const styles = StyleSheet.create({
     fontWeight: "600",
   },
 
-  // Campos de texto
+  // txt camps
   inputContainer: {
     flexDirection: "row",
     alignItems: "center",
@@ -420,7 +418,7 @@ const styles = StyleSheet.create({
     color: "#1F2C47",
   },
 
-  // Calendário
+  // calendario
   dataText: {
     flex: 1,
     fontSize: 15,
@@ -445,7 +443,7 @@ const styles = StyleSheet.create({
     elevation: 3,
   },
 
-  // Botão de guardar
+  // btn guardar
   saveButton: {
     flexDirection: "row",
     alignItems: "center",

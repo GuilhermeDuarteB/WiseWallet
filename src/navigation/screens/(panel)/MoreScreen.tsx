@@ -2,7 +2,6 @@ import {
   View,
   Text,
   StyleSheet,
-  SafeAreaView,
   ScrollView,
   Image,
   Alert,
@@ -14,6 +13,7 @@ import { useAuth } from "../../../contexts/AuthContext";
 import { IconAppButton } from "../../../components/IconAppButton";
 import { supabase } from "../../../lib/supabase";
 import { Ionicons } from "@expo/vector-icons";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export function MoreScreen() {
   // Terminar sessão

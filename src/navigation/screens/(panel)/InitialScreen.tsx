@@ -11,9 +11,8 @@ import { useExpenses } from "../../../contexts/ExpenseContext";
 
 export function InitialScreen() {
   const { user } = useAuth();
-  const {expenses} = useExpenses();
+  const { expenses } = useExpenses();
   const navigation = useNavigation();
-
 
   const diasDaSemana = [
     "Domingo",
@@ -45,35 +44,38 @@ export function InitialScreen() {
   const diaDoMes = hoje.getDate();
   const nomeMes = mesesAno[hoje.getMonth()];
   const ano = hoje.getFullYear();
-  const anoAtual = hoje.getFullYear()
-  const mesAtual = String(hoje.getMonth()+1).padStart(2, "0") //o padstart é para o mes ter sempre 2 digitos ajuda a fazer o filtro dps
+  const anoAtual = hoje.getFullYear();
+  const mesAtual = String(hoje.getMonth() + 1).padStart(2, "0"); //o padstart é para o mes ter sempre 2 digitos ajuda a fazer o filtro dps
   const mesAtualString = `${anoAtual}-${mesAtual}`;
 
   //vai pegar as despesas do mes atual
-  const despesaMesAtual = expenses.filter((expense) => expense.date.startsWith(mesAtualString))
+  const despesaMesAtual = expenses.filter((expense) =>
+    expense.date.startsWith(mesAtualString),
+  );
 
   // para deixar tudo em euro
-  const formatadorMoeda = new Intl.NumberFormat("pt-PT",{
+  const formatadorMoeda = new Intl.NumberFormat("pt-PT", {
     style: "currency",
-    currency: "EUR"
-  })
+    currency: "EUR",
+  });
 
   //calcula despesa do mes atual
   const totalDespesaMes = despesaMesAtual.reduce((acumulador, expense) => {
-    return acumulador + Number(expense.amount)
-  }, 0)
+    return acumulador + Number(expense.amount);
+  }, 0);
 
   //ordena as despesas por data
-  const despesasOrdenadas = [...expenses].sort((a, b) => b.date.localeCompare(a.date))
+  const despesasOrdenadas = [...expenses].sort((a, b) =>
+    b.date.localeCompare(a.date),
+  );
   //as 3 despesas recentes
-  const despesasRecentes = despesasOrdenadas.slice(0,3)
-  
+  const despesasRecentes = despesasOrdenadas.slice(0, 3);
 
   //logs teste
-  console.log("despeses recebidas", expenses)
-  console.log("quantidade despesas", expenses.length)
+  console.log("despeses recebidas", expenses);
+  console.log("quantidade despesas", expenses.length);
   console.log("Total das despesas do mês:", totalDespesaMes);
-  console.log("Total Formatado", formatadorMoeda.format(totalDespesaMes))
+  console.log("Total Formatado", formatadorMoeda.format(totalDespesaMes));
 
   // dados user auth
   const nome =
@@ -82,11 +84,14 @@ export function InitialScreen() {
   const userImg =
     user?.user_metadata?.avatar_url ?? user?.user_metadata?.picture;
 
-    const indiceMesAnterior = hoje.getMonth() === 0 ? 11 : hoje.getMonth() - 1;
-const mesFace = mesesAno[indiceMesAnterior];
+  const indiceMesAnterior = hoje.getMonth() === 0 ? 11 : hoje.getMonth() - 1;
+  const mesFace = mesesAno[indiceMesAnterior];
 
   return (
-    <SafeAreaView style={[styles.container, { backgroundColor: "#FFFFFF" }]} edges={["top"]}>
+    <SafeAreaView
+      style={[styles.container, { backgroundColor: "#FFFFFF" }]}
+      edges={["top"]}
+    >
       <ScrollView
         style={styles.scrollView}
         contentContainerStyle={globalStyles.scrollContent}
@@ -103,12 +108,19 @@ const mesFace = mesesAno[indiceMesAnterior];
               {" "}
               {nome}!
             </Text>
-            <Text style={globalStyles.secundaryText}>
+            <Text style={[globalStyles.secundaryText, {marginBottom: 15}]}>
               {nomeDia}, {diaDoMes} de {nomeMes} de {ano}
             </Text>
           </View>
 
-          <Image source={userImg ? { uri: userImg } : require("../../../assets/default_user_logo.jpg")} style={styles.userImage} />
+          <Image
+            source={
+              userImg
+                ? { uri: userImg }
+                : require("../../../assets/default_user_logo.jpg")
+            }
+            style={styles.userImage}
+          />
         </View>
         {/* gasto total mes */}
         <View style={styles.table}>
@@ -129,37 +141,69 @@ const mesFace = mesesAno[indiceMesAnterior];
               marginTop: 7,
             }}
           >
-           {formatadorMoeda.format(totalDespesaMes)}
+            {formatadorMoeda.format(totalDespesaMes)}
           </Text>
-          <Text style={globalStyles.infoArredondada}>
-            {" "}
-            0% face a {mesFace}
-          </Text>
+          <Text style={globalStyles.infoArredondada}> 0% face a {mesFace}</Text>
         </View>
 
         {/* gasto categoria */}
-        <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginTop: 30, }}>
-          <Text style={[globalStyles.textBold, { fontSize: 23 }]}>Gastos por categoria</Text>
-          <TextButton titulo="Ver mais" style={{ color: "blue" }} onPress={() => console.log("teste")} />
+        <View
+          style={{
+            flexDirection: "row",
+            justifyContent: "space-between",
+            alignItems: "center",
+            marginTop: 30,
+          }}
+        >
+          <Text style={[globalStyles.textBold, { fontSize: 23 }]}>
+            Gastos por categoria
+          </Text>
+          <TextButton
+            titulo="Ver mais"
+            style={{ color: "blue" }}
+            onPress={() => console.log("teste")}
+          />
         </View>
 
-        <View style={[styles.table, { marginTop: 10, paddingVertical: 20, paddingHorizontal: 10 }]}>
+        <View
+          style={[
+            styles.table,
+            { marginTop: 10, paddingVertical: 20, paddingHorizontal: 10 },
+          ]}
+        >
           <ExpenseCategoryChart />
-
         </View>
-
 
         {/* despesas recentes */}
-        <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginTop: 30, }}>
-          <Text style={[globalStyles.textBold, { fontSize: 23 }]}> Despesas Recentes</Text>
-          <TextButton titulo="Ver todas" style={{ color: "blue" }} onPress={() => navigation.navigate("AppTabs", {screen: "Transacoes",})} />
+        <View
+          style={{
+            flexDirection: "row",
+            justifyContent: "space-between",
+            alignItems: "center",
+            marginTop: 30,
+          }}
+        >
+          <Text style={[globalStyles.textBold, { fontSize: 23 }]}>
+            {" "}
+            Despesas Recentes
+          </Text>
+          <TextButton
+            titulo="Ver todas"
+            style={{ color: "blue" }}
+            onPress={() =>
+              navigation.navigate("AppTabs", { screen: "Transacoes" })
+            }
+          />
         </View>
 
-        <View style={[styles.table, { marginTop: 10, paddingVertical: 20, paddingHorizontal: 10 }]}>
-          <RecentExpense expenses={despesasRecentes}/>
+        <View
+          style={[
+            styles.table,
+            { marginTop: 10, paddingVertical: 20, paddingHorizontal: 10 },
+          ]}
+        >
+          <RecentExpense expenses={despesasRecentes} />
         </View>
-
-
       </ScrollView>
     </SafeAreaView>
   );
@@ -215,5 +259,5 @@ const styles = StyleSheet.create({
     borderColor: "#E2EFFF",
     borderWidth: 1,
     borderRadius: 15,
-  }
+  },
 });
