@@ -5,7 +5,6 @@ import {
   Text,
   TextInput,
   StyleSheet,
-  Pressable,
   TouchableOpacity,
   Alert,
 } from "react-native";
@@ -190,7 +189,7 @@ async function handleGuardar(){
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>Data</Text>
 
-        <Pressable
+        <TouchableOpacity
           style={styles.inputContainer}
           onPress={() => setCalendarioAberto(!calendarioAberto)}
         >
@@ -205,7 +204,7 @@ async function handleGuardar(){
             size={18}
             color="#8391AB"
           />
-        </Pressable>
+        </TouchableOpacity>
 
         {/* O calendário só aparece quando é aberto. */}
         {calendarioAberto && (
@@ -260,10 +259,10 @@ async function handleGuardar(){
       </View>
 
       {/* Botão de guardar */}
-      <Pressable onPress={handleGuardar} style = {styles.saveButton}>
+      <TouchableOpacity onPress={handleGuardar} style = {styles.saveButton}>
         <Ionicons name="checkmark-circle-outline" size={22} color="#FFFFFF" />
         <Text style={styles.saveButtonText}>Guardar despesa</Text>
-      </Pressable>
+      </TouchableOpacity>
     </View>
   );
 }

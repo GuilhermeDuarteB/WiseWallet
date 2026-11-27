@@ -4,7 +4,7 @@ import {
   StyleSheet,
   View,
   Text,
-  Pressable,
+  TouchableOpacity,
   Image,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
@@ -111,13 +111,13 @@ export function InitialScreen() {
       />
 
       {/* btn login */}
-      <Pressable
+      <TouchableOpacity
         onPress={() => navigation.navigate("Login")}
       >
         <Text style={styles.loginText}>
           Já tenho conta
         </Text>
-      </Pressable>
+      </TouchableOpacity>
     </LinearGradient>
   );
 }

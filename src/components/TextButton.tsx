@@ -1,4 +1,4 @@
-import { Pressable, TextStyle, View, ViewStyle, Text } from "react-native";
+import { TouchableOpacity, TextStyle, View, ViewStyle, Text } from "react-native";
 
 
 type textButtonProps = {
@@ -11,9 +11,9 @@ type textButtonProps = {
 export function TextButton ({titulo,onPress,buttonStyle,style} : textButtonProps){
     return(
         <View>
-           <Pressable onPress={onPress} accessibilityRole={"button"} style={buttonStyle}>
+           <TouchableOpacity onPress={onPress} accessibilityRole={"button"} style={buttonStyle}>
                 <Text style={style}>{titulo}</Text>
-            </Pressable>  
+            </TouchableOpacity>  
         </View>
     )
 }

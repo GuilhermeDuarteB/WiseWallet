@@ -3,7 +3,7 @@ import {
   View,
   StyleSheet,
   Text,
-  Pressable,
+  TouchableOpacity,
   Modal,
   ScrollView,
 } from "react-native";
@@ -61,7 +61,7 @@ function AddTabButton() {
   return (
     <>
       {/* Botão no menu */}
-      <Pressable
+      <TouchableOpacity
         accessibilityRole="button"
         accessibilityLabel="Adicionar ao WiseWallet"
         onPress={abrirModal}
@@ -70,7 +70,7 @@ function AddTabButton() {
         <View style={styles.addButton}>
           <Ionicons name="add" size={34} color="#FFFFFF" />
         </View>
-      </Pressable>
+      </TouchableOpacity>
 
       {/* Modal */}
       <Modal
@@ -82,7 +82,7 @@ function AddTabButton() {
       >
         <View style={styles.modalOverlay}>
           {/* Fundo escuro */}
-          <Pressable
+          <TouchableOpacity
             style={StyleSheet.absoluteFill}
             onPress={fecharModal}
             accessibilityLabel="Fechar menu"
@@ -102,9 +102,9 @@ function AddTabButton() {
                 {showAddExpense ? "Nova despesa" : "Adicionar ao WiseWallet"}
               </Text>
 
-              <Pressable onPress={fecharModal} hitSlop={12}>
+              <TouchableOpacity onPress={fecharModal} hitSlop={12}>
                 <Ionicons name="close" size={26} color="#0521C2" />
-              </Pressable>
+              </TouchableOpacity>
             </View>
 
             <ScrollView

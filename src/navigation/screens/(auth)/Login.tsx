@@ -1,4 +1,4 @@
-import { Alert, Text, StyleSheet, Image, Pressable, View } from "react-native";
+import { Alert, Text, StyleSheet, Image, TouchableOpacity, View } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { IconAppButton } from "../../../components/IconAppButton";
 import { useNavigation } from "@react-navigation/native";
@@ -89,7 +89,7 @@ export function Login() {
       </View>
       <Text style={styles.text}>Ainda não tem conta conta?</Text>
 
-      <Pressable onPress={() => navigation.navigate("Register")}>
+      <TouchableOpacity onPress={() => navigation.navigate("Register")}>
         <Text
           style={{
             color: "#FFF",
@@ -99,7 +99,7 @@ export function Login() {
         >
           Criar Conta
         </Text>
-      </Pressable>
+      </TouchableOpacity>
     </LinearGradient>
   );
 }

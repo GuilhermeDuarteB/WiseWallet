@@ -1,6 +1,6 @@
 import React from "react";
 import {
-  Pressable,
+  TouchableOpacity,
   Text,
   StyleSheet,
   TextStyle,
@@ -29,26 +29,23 @@ export function IconAppButton({
   buttonStyle,
 }: IconAppButtonProps) {
   return (
-    <Pressable
-      onPress={onPress}
-      accessibilityRole="button"
-      style={({ pressed }) => [
-        styles.button,
-        buttonStyle,
-        pressed && styles.buttonOnPress,
-      ]}
-    >
-      {simbolo && (
-        <Ionicons
-          name={simbolo as any}
-          size={iconSize}
-          color={iconColor}
-          style={styles.icon}
-        />
-      )}
+   <TouchableOpacity
+  onPress={onPress}
+  activeOpacity={0.7}
+  accessibilityRole="button"
+  style={[styles.button, buttonStyle]}
+>
+  {simbolo && (
+    <Ionicons
+      name={simbolo as any}
+      size={iconSize}
+      color={iconColor}
+      style={styles.icon}
+    />
+  )}
+  <Text style={[styles.text, style]}>{titulo}</Text>
+</TouchableOpacity>
 
-      <Text style={[styles.text, style]}>{titulo}</Text>
-    </Pressable>
   );
 }
 

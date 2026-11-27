@@ -4,7 +4,7 @@ import {
   Image,
   Alert,
   TextInput,
-  Pressable,
+  TouchableOpacity,
   ScrollView,
 } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
@@ -120,7 +120,7 @@ export function Register() {
         />
         <Text style={styles.text}>Já tem conta?</Text>
 
-        <Pressable onPress={() => navigation.navigate("Login")}>
+        <TouchableOpacity onPress={() => navigation.navigate("Login")}>
           <Text
             style={{
               color: "#FFF",
@@ -130,7 +130,7 @@ export function Register() {
           >
             Entrar
           </Text>
-        </Pressable>
+        </TouchableOpacity>
       </ScrollView>
     </LinearGradient>
   );

@@ -1,14 +1,14 @@
-import { View, Text, Pressable, StyleSheet } from "react-native";
+import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
 export function WiseBotButton(){
     return(
         <View>
-            <Pressable style = {style.Button} onPress={() => {
+            <TouchableOpacity style = {style.Button} onPress={() => {
                 console.log("WiseBotButton pressed");
             }}>
                  <Ionicons name="sparkles-outline" size={24} color="white" />
-            </Pressable>
+            </TouchableOpacity>
         </View>
     )
 }
