@@ -6,6 +6,7 @@ import { useAuth } from "./AuthContext";
 
 //demo
 import { useDemoUser } from "./DemoUserContext";
+import { createInitialExpenses } from "../data/initialExpenses";
 
 // Define os dados e funções disponíveis através do Context.
 type ExpenseContextProps = {
@@ -32,14 +33,25 @@ export const ExpenseProvider = ({
   //demo
   const {demoUser} = useDemoUser();
   const activateUserId = demoUser?.id ?? user?.id;
+  const demoUserId = demoUser?.id;
 
   // Lista de despesas guardada em memória.
   const [expenses, setExpenses] = useState<Expense[]>([]);
 
   // Limpa as despesas quando o utilizador muda ou termina sessão.
+  //tirar comentario dps da demo
+  //useEffect(() => {
+    //setExpenses([]);
+  //}, [user?.id]);
+
+  //demo
   useEffect(() => {
+  if (demoUserId) {
+    setExpenses(createInitialExpenses(demoUserId));
+  } else {
     setExpenses([]);
-  }, [user?.id]);
+  }
+}, [demoUserId, activateUserId]);
 
   // Indica se a autenticação ainda está a ser verificada.
   const loading = authLoading;
@@ -48,7 +60,9 @@ export const ExpenseProvider = ({
   const addExpense = async (
     expense: Omit<Expense, "id" | "userId">
   ): Promise<void> => {
-    if (!user) {
+   // if (!user) {
+   // demo
+   if (!activateUserId){
       throw new Error("É necessário iniciar sessão.");
     }
 
@@ -56,7 +70,7 @@ export const ExpenseProvider = ({
     const newExpense: Expense = {
       ...expense,
       id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-      userId: user.id,
+      userId: activateUserId, //user.id,  demo
     };
 
     // Adicionamos a nova despesa à lista atual.
@@ -68,7 +82,9 @@ export const ExpenseProvider = ({
 
   // Atualiza uma despesa existente.
   const updateExpense = async (updatedExpense: Expense): Promise<void> => {
-    if (!user) {
+    //if (!user) {
+    //demo
+    if (!activateUserId){
       throw new Error("É necessário iniciar sessão.");
     }
 
@@ -76,7 +92,7 @@ export const ExpenseProvider = ({
     setExpenses((currentExpenses) =>
       currentExpenses.map((expense) =>
         expense.id === updatedExpense.id
-          ? { ...updatedExpense, userId: user.id }
+          ? { ...updatedExpense, userId: activateUserId}//user.id } demo
           : expense
       )
     );
@@ -84,7 +100,9 @@ export const ExpenseProvider = ({
 
   // Elimina uma despesa através do seu ID.
   const deleteExpense = async (expenseId: string): Promise<void> => {
-    if (!user) {
+    //if (!user) {
+    //demo
+    if (!activateUserId){
       throw new Error("É necessário iniciar sessão.");
     }
 
