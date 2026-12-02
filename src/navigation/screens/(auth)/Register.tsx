@@ -15,6 +15,10 @@ import { useState } from "react";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { supabase } from "../../../lib/supabase";
 
+//demo
+import type {DemoUser} from "../../../types/demoUser"
+import { useDemoUser } from "../../../contexts/DemoUserContext";
+
 export function Register() {
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
@@ -23,6 +27,10 @@ export function Register() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+
+
+  //demo 
+  const {setDemoUser} = useDemoUser();
 
   async function handleSignUp() {
     //function para dar registo ao user (async significa que é uma function demorada, vai ter um await)
@@ -34,6 +42,15 @@ export function Register() {
     });
     setLoading(true);
 
+    //demo
+    const demoUser: DemoUser = {
+      id: String(Date.now()),
+      email: email,
+      name: nome, 
+    }
+    setDemoUser(demoUser)
+
+    
     const { data, error } = await supabase.auth.signUp({
       email: email,
       password: password,
