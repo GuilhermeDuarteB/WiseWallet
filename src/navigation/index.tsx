@@ -10,23 +10,34 @@ import loading from "./screens/loading";
 import AppTabs from "./appTabs";
 import { InitialScreen as AuthInitialScreen } from "./screens/(auth)/InitialScreen";
 
+//demo
+import { useDemoUser } from "../contexts/DemoUserContext";
 
 //verifica se session ainda esta a dar loading
 function userIsLoading() {
   const { loading } = useAuth();
-  return loading;
+
+  //demo
+  const { demoUser } = useDemoUser();
+  return loading && demoUser === null;
 }
 
 //  verifica user esta auth
 function userSignIn() {
   const { loading, user } = useAuth();
-  return !loading && user !== null;
+  const {demoUser} = useDemoUser();
+
+  return demoUser !== null || (!loading && user !== null);
+ // return !loading && user !== null;
 }
 
 // verifica user nao esta auth
 function userIsSignedOut() {
   const { loading, user } = useAuth();
-  return !loading && user === null;
+  const {demoUser} = useDemoUser();
+
+  return !loading && user === null && demoUser === null;
+  //return !loading && user === null;
 }
 
 //definir rotas

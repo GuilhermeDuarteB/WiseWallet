@@ -9,8 +9,12 @@ import { useAuth } from "../../../contexts/AuthContext";
 import { globalStyles } from "../../../styles/globalStyles";
 import { useExpenses } from "../../../contexts/ExpenseContext";
 
+//demo
+import { useDemoUser } from "../../../contexts/DemoUserContext";
+
 export function InitialScreen() {
   const { user } = useAuth();
+  const {demoUser} = useDemoUser();
   const { expenses } = useExpenses();
   const navigation = useNavigation();
 
@@ -79,6 +83,8 @@ export function InitialScreen() {
 
   // dados user auth
   const nome =
+  //demo
+  demoUser?.name??
     user?.user_metadata?.name ?? user?.user_metadata?.full_name ?? "Utilizador";
 
   const userImg =

@@ -4,6 +4,9 @@ import { createContext, useContext, useEffect, useState } from "react";
 import type { Expense } from "../types/expense";
 import { useAuth } from "./AuthContext";
 
+//demo
+import { useDemoUser } from "./DemoUserContext";
+
 // Define os dados e funções disponíveis através do Context.
 type ExpenseContextProps = {
   expenses: Expense[];
@@ -25,6 +28,10 @@ export const ExpenseProvider = ({
 }) => {
   // Obtém o utilizador autenticado.
   const { user, loading: authLoading } = useAuth();
+
+  //demo
+  const {demoUser} = useDemoUser();
+  const activateUserId = demoUser?.id ?? user?.id;
 
   // Lista de despesas guardada em memória.
   const [expenses, setExpenses] = useState<Expense[]>([]);

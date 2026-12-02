@@ -16,8 +16,9 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { supabase } from "../../../lib/supabase";
 
 //demo
-import type {DemoUser} from "../../../types/demoUser"
+import type { DemoUser } from "../../../types/demoUser";
 import { useDemoUser } from "../../../contexts/DemoUserContext";
+const modoDemo = true;
 
 export function Register() {
   const navigation = useNavigation();
@@ -28,11 +29,31 @@ export function Register() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
 
-
-  //demo 
-  const {setDemoUser} = useDemoUser();
+  //demo
+  const { setDemoUser } = useDemoUser();
 
   async function handleSignUp() {
+    //demo
+    if (modoDemo) {
+      if (!nome.trim() || !email.trim() || !password.trim()) {
+        Alert.alert(
+          "Registo incompleto",
+          "Preenche o nome, o email e a palavra-passe.",
+        );
+        return;
+      }
+
+      const demoUser: DemoUser = {
+        id: String(Date.now()),
+        email: email.trim(),
+        name: nome.trim(),
+      };
+
+      console.log("Demo user created:", demoUser);
+      setDemoUser(demoUser);
+      return;
+    }
+
     //function para dar registo ao user (async significa que é uma function demorada, vai ter um await)
     console.log({
       //teste logs
@@ -42,15 +63,6 @@ export function Register() {
     });
     setLoading(true);
 
-    //demo
-    const demoUser: DemoUser = {
-      id: String(Date.now()),
-      email: email,
-      name: nome, 
-    }
-    setDemoUser(demoUser)
-
-    
     const { data, error } = await supabase.auth.signUp({
       email: email,
       password: password,
@@ -62,10 +74,13 @@ export function Register() {
     });
 
     if (error) {
-      if(error.message === "Anonymous sign-ins are disabled"){
-              Alert.alert("Erro ao registar a conta", "Por favor preencha o formulário para criar conta");
-      }else{
-      Alert.alert("Erro ao registar a conta", error.message);
+      if (error.message === "Anonymous sign-ins are disabled") {
+        Alert.alert(
+          "Erro ao registar a conta",
+          "Por favor preencha o formulário para criar conta",
+        );
+      } else {
+        Alert.alert("Erro ao registar a conta", error.message);
       }
       console.log(error.message);
       setLoading(false);
