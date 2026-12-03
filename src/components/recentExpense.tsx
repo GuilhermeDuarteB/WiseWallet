@@ -1,41 +1,49 @@
-import { View, Text, StyleSheet } from "react-native";
+import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import type { Expense } from "../types/expense";
-import {categories} from "../constants/categories";
+import { categories } from "../constants/categories";
 import { globalStyles } from "../styles/globalStyles";
+import { useNavigation } from "@react-navigation/native";
 
-const expense = [{
+const expense = [
+  {
     id: 1,
     categoryId: "alimentacao",
     description: "Almoço no restaurante",
-    amount: 50.00,
+    amount: 50.0,
     date: "2023-06-15",
-    
-}, {
+  },
+  {
     id: 2,
     categoryId: "casa",
     description: "Compra de Cama",
-    amount: 50.00,
+    amount: 50.0,
     date: "2023-06-15",
-},{
+  },
+  {
     id: 3,
     categoryId: "transportes",
     description: "Passe",
-    amount: 40.00,
+    amount: 40.0,
     date: "2026-06-15",
-}]
+  },
+];
 type RecentExpenseProps = {
-  expenses: Expense[]
-}
+  expenses: Expense[];
+};
 
-export function RecentExpense({expenses} : RecentExpenseProps) {
-   if (expenses.length === 0){
-      return(
-        <View>
-          <Text style={globalStyles.content}>Não existem despesas registadas</Text>
-        </View>
-      )
-    }
+export function RecentExpense({ expenses }: RecentExpenseProps) {
+  const navigation = useNavigation();
+
+  if (expenses.length === 0) {
+    return (
+      <View>
+        <Text style={globalStyles.content}>
+          Não existem despesas registadas
+        </Text>
+      </View>
+    );
+  }
   return (
     <View>
       {expenses.map((item) => {
@@ -51,7 +59,15 @@ export function RecentExpense({expenses} : RecentExpenseProps) {
         }).format(Number(item.amount));
 
         return (
-          <View key={item.id} style={styles.expenseRow}>
+          <TouchableOpacity
+            key={item.id}
+            style={styles.expenseRow}
+            accessibilityRole="button"
+            accessibilityLabel={`Ver detalhes de ${item.description || category.name}`}
+            onPress={() =>
+              navigation.navigate("ExpenseDetails", { expenseId: item.id })
+            }
+          >
             {/* Ícone da categoria */}
             <View
               style={[
@@ -77,13 +93,12 @@ export function RecentExpense({expenses} : RecentExpenseProps) {
 
             {/* Valor */}
             <Text style={styles.amount}>-{valorFormato}</Text>
-          </View>
+          </TouchableOpacity>
         );
       })}
     </View>
   );
 }
-
 
 const styles = StyleSheet.create({
   expenseRow: {

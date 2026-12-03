@@ -129,7 +129,7 @@ export function InitialScreen() {
           />
         </View>
         {/* gasto total mes */}
-        <View style={styles.table}>
+        <View style={globalStyles.table}>
           <Text
             style={[
               globalStyles.secundaryText,
@@ -173,7 +173,7 @@ export function InitialScreen() {
 
         <View
           style={[
-            styles.table,
+            globalStyles.table,
             { marginTop: 10, paddingVertical: 20, paddingHorizontal: 10 },
           ]}
         >
@@ -204,7 +204,7 @@ export function InitialScreen() {
 
         <View
           style={[
-            styles.table,
+            globalStyles.table,
             { marginTop: 10, paddingVertical: 20, paddingHorizontal: 10 },
           ]}
         >
@@ -258,12 +258,5 @@ const styles = StyleSheet.create({
     backgroundColor: "#E2EFFF",
     top: 90,
     right: -225,
-  },
-  table: {
-    backgroundColor: "white",
-    borderStyle: "solid",
-    borderColor: "#E2EFFF",
-    borderWidth: 1,
-    borderRadius: 15,
-  },
+  }
 });

@@ -101,5 +101,12 @@ export const globalStyles = StyleSheet.create({
         display: "flex",
         justifyContent: "space-between",
         flexDirection: "row",
-    }
+    },
+    table: {
+    backgroundColor: "white",
+    borderStyle: "solid",
+    borderColor: "#E2EFFF",
+    borderWidth: 1,
+    borderRadius: 15,
+  },
 });

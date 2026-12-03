@@ -9,6 +9,7 @@ import { AuthProvider, useAuth } from "../contexts/AuthContext";
 import loading from "./screens/loading";
 import AppTabs from "./appTabs";
 import { InitialScreen as AuthInitialScreen } from "./screens/(auth)/InitialScreen";
+import { ExpenseDetailsScreen } from "./screens/(panel)/ExpenseDetailsScreen";
 
 //demo
 import { useDemoUser } from "../contexts/DemoUserContext";
@@ -72,6 +73,13 @@ const RootStack = createNativeStackNavigator({
     AppTabs: {
       if: userSignIn,
       screen: AppTabs,
+      options: {
+        headerShown: false,
+      },
+    },
+    ExpenseDetails: {
+      if:userSignIn,
+      screen: ExpenseDetailsScreen,
       options: {
         headerShown: false,
       },
