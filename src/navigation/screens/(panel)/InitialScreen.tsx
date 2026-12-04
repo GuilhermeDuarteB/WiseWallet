@@ -177,7 +177,7 @@ export function InitialScreen() {
             { marginTop: 10, paddingVertical: 20, paddingHorizontal: 10 },
           ]}
         >
-          <ExpenseCategoryChart />
+          <ExpenseCategoryChart expenses={despesaMesAtual} />
         </View>
 
         {/* despesas recentes */}

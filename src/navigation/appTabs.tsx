@@ -60,7 +60,7 @@ function AddTabButton() {
 
   return (
     <>
-      {/* Botão no menu */}
+      {/* Botão + */}
       <TouchableOpacity
         accessibilityRole="button"
         accessibilityLabel="Adicionar ao WiseWallet"

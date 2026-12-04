@@ -27,7 +27,7 @@ export const ExpenseProvider = ({
 }: {
   children: React.ReactNode;
 }) => {
-  // Obtém o utilizador autenticado.
+  // obter user auth
   const { user, loading: authLoading } = useAuth();
 
   //demo

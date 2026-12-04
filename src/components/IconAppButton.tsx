@@ -11,7 +11,7 @@ import { Ionicons } from "@expo/vector-icons";
 
 type IconAppButtonProps = {
   titulo: string;
-  simbolo?: keyof typeof Ionicons | string;
+  simbolo?: string;
   iconSize?: number;
   iconColor?: string;
   onPress: () => void;

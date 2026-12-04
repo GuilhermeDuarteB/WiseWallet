@@ -25,6 +25,9 @@ export function Register() {
   const insets = useSafeAreaInsets();
 
   const [nome, setNome] = useState("");
+  const [errorName, setErrorName] = useState("");
+  const [errorEmail, setErrorEmail] = useState("");
+  const [errorPassword, setErrorPassword] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -35,11 +38,16 @@ export function Register() {
   async function handleSignUp() {
     //demo
     if (modoDemo) {
-      if (!nome.trim() || !email.trim() || !password.trim()) {
-        Alert.alert(
-          "Registo incompleto",
-          "Preenche o nome, o email e a palavra-passe.",
-        );
+      if (!nome.trim()) {
+        setErrorName("O nome é obrigatório.");
+        return;
+      }
+      if (!email.trim()) {
+        setErrorEmail("O email é obrigatório.");
+        return;
+      }
+      if (!password.trim()) {
+        setErrorPassword("A palavra-passe é obrigatória.");
         return;
       }
 
@@ -125,7 +133,9 @@ export function Register() {
           style={styles.input}
           placeholderTextColor={"#000"}
         />
-
+        {errorName !== "" && (
+          <Text style={{ color: "#AE384A" }}>{errorName}</Text>
+        )}
         <TextInput
           placeholder="E-mail"
           value={email}
@@ -135,6 +145,9 @@ export function Register() {
           style={styles.input}
           placeholderTextColor={"#000"}
         />
+        {errorEmail !== "" && (
+          <Text style={{ color: "#AE384A" }}>{errorEmail}</Text>
+        )}
 
         <TextInput
           placeholder="Palavra-Passe"
@@ -144,6 +157,9 @@ export function Register() {
           style={styles.input}
           placeholderTextColor={"#000"}
         />
+        {errorPassword !== "" && (
+          <Text style={{ color: "#AE384A" }}>{errorPassword}</Text>
+        )}
 
         <IconAppButton
           titulo={loading ? "A Carregar" : "Criar Conta"}
