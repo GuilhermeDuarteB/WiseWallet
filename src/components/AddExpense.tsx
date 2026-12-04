@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import {
   View,
@@ -8,80 +7,84 @@ import {
   TouchableOpacity,
   Alert,
 } from "react-native";
-
 import { Ionicons } from "@expo/vector-icons";
 import { Calendar, CalendarUtils } from "react-native-calendars";
 
 import "../types/calendarLocale";
 import { categories } from "../constants/categories";
 import { useExpenses } from "../contexts/ExpenseContext";
+import type { Expense } from "../types/expense";
+
 type AddExpenseProps = {
+  initialExpense?: Expense;
   onExpenseSaved: () => void;
 };
-export function AddExpense({ onExpenseSaved }: AddExpenseProps) {
-  // forms
-  const [valor, setValor] = useState("");
-  const [categoriaSelecionada, setCategoriaSelecionada] = useState("");
-  const [mostrarTodasCategorias, setMostrarTodasCategorias] = useState(false);
-  const [descricao, setDescricao] = useState("");
-  const [observacoes, setObservacoes] = useState("");
-  const { addExpense } = useExpenses();
 
-  // Data da despesa e visibilidade do calendário
-  const [dataSelecionada, setDataSelecionada] = useState(() =>
-    CalendarUtils.getCalendarDateString(new Date())
+export function AddExpense({ initialExpense, onExpenseSaved }: AddExpenseProps) {
+  const { addExpense, updateExpense } = useExpenses();
+
+  // edicao deixa os dados reais
+  const [valor, setValor] = useState(initialExpense?.amount ?? "");
+  const [categoriaSelecionada, setCategoriaSelecionada] = useState(
+    initialExpense?.categoryId ?? ""
   );
-  const [calendarioAberto, setCalendarioAberto] = useState(false);
+  const [descricao, setDescricao] = useState(initialExpense?.description ?? "");
+  const [observacoes, setObservacoes] = useState(initialExpense?.notes ?? "");
+  const [dataSelecionada, setDataSelecionada] = useState(
+    () => initialExpense?.date ?? CalendarUtils.getCalendarDateString(new Date())
+  );
 
-  // Mostra quatro categorias ou todas, conforme o estado.
+  const [calendarioAberto, setCalendarioAberto] = useState(false);
+  const [mostrarTodasCategorias, setMostrarTodasCategorias] = useState(
+    Boolean(initialExpense)
+  );
+
   const categoriasVisiveis = mostrarTodasCategorias
     ? categories
     : categories.slice(0, 4);
 
-//funcao de validar Form
-function validarFormulario() {
-  const valorNumerico = parseFloat(valor.replace(",", "."));
+  async function handleGuardar() {
+    // ,/.
+    const amount = valor.trim().replace(",", ".");
+    const valorNumerico = Number(amount);
 
-  if(!valor.trim() || !Number.isFinite(valorNumerico) || valorNumerico <= 0) {
-    Alert.alert("Erro", "Por favor, insira um valor válido para a despesa.");
-    console.log("Valor inválido:", valor);
-    return false;
+    if (!Number.isFinite(valorNumerico) || valorNumerico <= 0) {
+      Alert.alert("Erro", "Insere um valor válido para a despesa.");
+      return;
+    }
+
+    if (!categoriaSelecionada) {
+      Alert.alert("Erro", "Seleciona uma categoria.");
+      return;
+    }
+
+    const dados = {
+      amount,
+      categoryId: categoriaSelecionada,
+      date: dataSelecionada,
+      description: descricao.trim() || undefined,
+      notes: observacoes.trim() || undefined,
+    };
+
+    try {
+      if (initialExpense) {
+        // mantem id para atualizar a despesa 
+        await updateExpense({ ...initialExpense, ...dados });
+      } else {
+        await addExpense(dados);
+      }
+    } catch (error) {
+      console.error("Erro ao guardar a despesa:", error);
+      Alert.alert("Erro", "Não foi possível guardar a despesa.");
+      return;
+    }
+
+    Alert.alert(
+      "Sucesso",
+      initialExpense ? "Alterações guardadas!" : "Despesa guardada!"
+    );
+    onExpenseSaved();
   }
-
-  if(!categoriaSelecionada) {
-    Alert.alert("Erro", "Por favor, selecione uma categoria para a despesa.");
-    console.log("Nenhuma categoria selecionada.");
-    return false;
-  }
-
-  return true;
-}
-
-// function de guardar despesa
-//funcao blabla
-async function handleGuardar(){
- const formularioValido = validarFormulario();
-
- if (!formularioValido){
-  return
- }
-
- try{
-  await addExpense({
-    amount: valor.trim().replace(",", "."),
-    categoryId: categoriaSelecionada,
-    date: dataSelecionada,
-    description: descricao.trim() || undefined,
-    notes: observacoes.trim() || undefined,
-  });
-
-   Alert.alert("Sucesso", "Despesa guardada com sucesso!");
-   onExpenseSaved();
-
- }catch (error) {
-  console.error("Erro ao guardar a despesa:", error);
-  Alert.alert("Erro", "Ocorreu um erro ao guardar a despesa. Por favor, tente novamente.");
-}}
 
   return (
     <View style={styles.container}>
@@ -99,7 +102,6 @@ async function handleGuardar(){
             keyboardType="decimal-pad"
             textAlign="center"
           />
-
           <Text style={styles.euro}>€</Text>
         </View>
 
@@ -148,7 +150,6 @@ async function handleGuardar(){
           })}
         </View>
 
-        {/* Expandir ou esconder as restantes categorias */}
         <TouchableOpacity
           style={styles.verCategoriasButton}
           onPress={() => setMostrarTodasCategorias(!mostrarTodasCategorias)}
@@ -166,14 +167,12 @@ async function handleGuardar(){
         </TouchableOpacity>
       </View>
 
-      {/* descricao */}
+      {/* Nome */}
       <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Nome
-        </Text>
+        <Text style={styles.sectionTitle}>Nome</Text>
 
         <View style={styles.inputContainer}>
           <Ionicons name="create-outline" size={20} color="#8391AB" />
-
           <TextInput
             style={styles.textInput}
             placeholder="Ex.: Almoço no restaurante"
@@ -184,7 +183,7 @@ async function handleGuardar(){
         </View>
       </View>
 
-      {/* data */}
+      {/* Data e calendário */}
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>Data</Text>
 
@@ -205,7 +204,6 @@ async function handleGuardar(){
           />
         </TouchableOpacity>
 
-        {/* calendario */}
         {calendarioAberto && (
           <View style={styles.calendarContainer}>
             <Calendar
@@ -239,7 +237,7 @@ async function handleGuardar(){
         )}
       </View>
 
-      {/* obs */}
+      {/* Observações */}
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>
           Observações
@@ -257,10 +255,11 @@ async function handleGuardar(){
         />
       </View>
 
-      {/* guardar */}
-      <TouchableOpacity onPress={handleGuardar} style = {styles.saveButton}>
+      <TouchableOpacity onPress={handleGuardar} style={styles.saveButton}>
         <Ionicons name="checkmark-circle-outline" size={22} color="#FFFFFF" />
-        <Text style={styles.saveButtonText}>Guardar despesa</Text>
+        <Text style={styles.saveButtonText}>
+          {initialExpense ? "Guardar alterações" : "Guardar despesa"}
+        </Text>
       </TouchableOpacity>
     </View>
   );
@@ -271,18 +270,16 @@ const styles = StyleSheet.create({
     paddingBottom: 20,
     gap: 22,
   },
-
   section: {
     gap: 12,
   },
-
   sectionTitle: {
     fontSize: 15,
     fontWeight: "700",
     color: "#1F2C47",
   },
 
-  // valor
+  // Valor
   valorCard: {
     backgroundColor: "#F0F5FF",
     borderRadius: 22,
@@ -292,21 +289,18 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: "#E0E9FF",
   },
-
   valorLabel: {
     fontSize: 11,
     fontWeight: "700",
     letterSpacing: 1.5,
     color: "#6983B0",
   },
-
   valorRow: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     marginTop: 8,
   },
-
   valorInput: {
     fontSize: 40,
     fontWeight: "bold",
@@ -315,34 +309,30 @@ const styles = StyleSheet.create({
     maxWidth: "80%",
     paddingVertical: 4,
   },
-
   euro: {
     fontSize: 30,
     fontWeight: "600",
     color: "#0521C2",
     marginLeft: 6,
   },
-
   valorHint: {
     fontSize: 12,
     color: "#8A9BB9",
     marginTop: 4,
   },
 
-  // cats
+  // Categorias
   categoriasContainer: {
     flexDirection: "row",
     flexWrap: "wrap",
     justifyContent: "flex-start",
     gap: 12,
   },
-
   categoria: {
     width: "22%",
     alignItems: "center",
     gap: 7,
   },
-
   categoriaIcon: {
     width: 56,
     height: 56,
@@ -350,39 +340,34 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-
   categoriaSelecionada: {
     borderWidth: 2,
     borderColor: "#0521C2",
   },
-
   categoriaText: {
     fontSize: 10,
     color: "#566580",
     textAlign: "center",
     fontWeight: "500",
   },
-
   categoriaTextSelecionada: {
     color: "#0521C2",
     fontWeight: "700",
   },
-
   verCategoriasButton: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    gap: 6,
+    gap: 8,
     paddingVertical: 10,
   },
-
   verCategoriasText: {
-    color: "#0521C2",
     fontSize: 13,
     fontWeight: "600",
+    color: "#0521C2",
   },
 
-  // txt camps
+  // Campos de texto
   inputContainer: {
     flexDirection: "row",
     alignItems: "center",
@@ -394,19 +379,16 @@ const styles = StyleSheet.create({
     paddingHorizontal: 15,
     minHeight: 54,
   },
-
   textInput: {
     flex: 1,
     fontSize: 14,
     color: "#1F2C47",
   },
-
   optionalText: {
     fontSize: 12,
     fontWeight: "400",
     color: "#9AA6BA",
   },
-
   notesInput: {
     backgroundColor: "#F8FAFE",
     borderWidth: 1,
@@ -418,14 +400,13 @@ const styles = StyleSheet.create({
     color: "#1F2C47",
   },
 
-  // calendario
+  // Calendário
   dataText: {
     flex: 1,
     fontSize: 15,
     fontWeight: "600",
     color: "#0521C2",
   },
-
   calendarContainer: {
     backgroundColor: "#FFFFFF",
     borderRadius: 18,
@@ -434,16 +415,13 @@ const styles = StyleSheet.create({
     padding: 8,
     overflow: "hidden",
     shadowColor: "#000",
+    shadowOffset: { width: 0, height: 3 },
     shadowOpacity: 0.08,
-    shadowOffset: {
-      width: 0,
-      height: 3,
-    },
     shadowRadius: 8,
     elevation: 3,
   },
 
-  // btn guardar
+  // Botão guardar
   saveButton: {
     flexDirection: "row",
     alignItems: "center",
@@ -454,7 +432,6 @@ const styles = StyleSheet.create({
     paddingVertical: 17,
     marginTop: 4,
   },
-
   saveButtonText: {
     fontSize: 16,
     fontWeight: "700",

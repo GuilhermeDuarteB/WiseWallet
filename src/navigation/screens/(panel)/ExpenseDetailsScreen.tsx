@@ -1,23 +1,76 @@
-import { View, Text, StyleSheet, ScrollView } from "react-native";
+import { View, Text, StyleSheet, ScrollView, Alert } from "react-native";
 import type { StaticScreenProps } from "@react-navigation/native";
 import { useExpenses } from "../../../contexts/ExpenseContext";
 import { SafeAreaView } from "react-native-safe-area-context";
-
+import { useNavigation } from "@react-navigation/native";
 import { globalStyles } from "../../../styles/globalStyles";
 import { CatsOptions } from "../../../components/CatsOptions";
 import { OptionsButton } from "../../../components/OptionsButton";
+import { useState } from "react";
+import { AddExpense } from "../../../components/AddExpense";
 
 type Props = StaticScreenProps<{ expenseId: string }>;
 
 export function ExpenseDetailsScreen({ route }: Props) {
-  const { expenses } = useExpenses();
+  const navigation = useNavigation();
+  const { expenses, deleteExpense } = useExpenses();
   const expense = expenses.find((item) => item.id === route.params.expenseId);
+
+  const deleteExpenses = (id: string) => {
+    Alert.alert(
+      "Apagar despesa",
+      "Tens a certeza de que queres apagar esta despesa?",
+      [
+        { text: "Cancelar", style: "cancel" },
+        {
+          text: "Apagar",
+          style: "destructive", //deixa o text vermelho, apenas iphonead
+          onPress: async () => {
+            try {
+              await deleteExpense(id);
+            } catch {
+              Alert.alert("Erro", "Não foi possível apagar a despesa.");
+              console.log(Error);
+              return;
+            }
+            navigation.goBack();
+          },
+        },
+      ],
+    );
+  };
+
+  const [isEditing, setIsEditing] = useState(false);
 
   if (!expense) {
     return <Text>Esta despesa já não está disponível.</Text>;
   }
 
   <CatsOptions expense={expense} />;
+
+  if (isEditing) {
+    return (
+      <SafeAreaView style={styles.container} edges={["top"]}>
+        <ScrollView
+          contentContainerStyle={{ padding: 20, gap: 16 }}
+          keyboardShouldPersistTaps="handled"
+        >
+          <Text style={globalStyles.title}>Editar despesa</Text>
+
+          <AddExpense
+            initialExpense={expense}
+            onExpenseSaved={() => setIsEditing(false)}
+          />
+
+          <OptionsButton
+            titulo="Cancelar"
+            variant = "danger"
+            onPress={() => setIsEditing(false)}
+          />
+        </ScrollView>
+      </SafeAreaView>
+    );
+  }
 
   return (
     <SafeAreaView
@@ -83,8 +136,12 @@ export function ExpenseDetailsScreen({ route }: Props) {
         </View>
 
         <View style={{ marginTop: "auto", gap: 15, marginBottom: 20 }}>
-          <OptionsButton titulo="Editar despesa" variant="primary" />
-          <OptionsButton titulo="Apagar despesa" variant="danger" />
+          <OptionsButton titulo="Editar despesa" variant="primary" onPress={() => setIsEditing(true)}/>
+          <OptionsButton
+            titulo="Apagar despesa"
+            variant="danger"
+            onPress={() => deleteExpenses(expense.id)}
+          />
         </View>
       </ScrollView>
     </SafeAreaView>
